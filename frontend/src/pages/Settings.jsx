@@ -54,6 +54,29 @@ export default function Settings() {
             </dd>
           </div>
           <div className="rounded-xl border border-borderSoft bg-canvas p-4 sm:col-span-2">
+            <dt className="text-xs font-semibold uppercase tracking-wider text-inkMuted">
+              AI / Vision Provider (Server Env)
+            </dt>
+            <dd className="mt-2 flex flex-wrap items-center gap-3">
+              {loading ? (
+                <StatusBadge status="loading" />
+              ) : health?.services?.visual_intelligence?.provider &&
+                health.services.visual_intelligence.provider !== 'Not configured' ? (
+                <>
+                  <StatusBadge
+                    status="ready"
+                    label={`Configured: ${health.services.visual_intelligence.provider}`}
+                  />
+                  <span className="text-xs text-inkMuted">
+                    Key stored safely in backend environment (Phase 3/4 endpoints not yet active).
+                  </span>
+                </>
+              ) : (
+                <StatusBadge status="unconfigured" label="Not configured" />
+              )}
+            </dd>
+          </div>
+          <div className="rounded-xl border border-borderSoft bg-canvas p-4 sm:col-span-2">
             <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-inkMuted">
               <Database className="h-3.5 w-3.5 text-periwinkle" />
               Database Status

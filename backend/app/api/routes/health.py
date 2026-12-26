@@ -32,20 +32,24 @@ def get_health() -> HealthResponse:
             note="Scheduled for Phase 2.",
         ),
         "visual_intelligence": ServiceStatus(
-            status="planned" if not settings.llm_configured else "unconfigured",
+            status="planned",
             phase=3,
             provider=settings.llm_provider if settings.llm_provider != "none" else "Not configured",
             note=(
-                "Scheduled for Phase 3."
-                if not settings.llm_configured
-                else f"Provider '{settings.llm_provider}' configured; endpoint planned for Phase 3."
+                f"Provider '{settings.llm_provider}' key configured; endpoint planned for Phase 3."
+                if settings.llm_configured
+                else "Scheduled for Phase 3."
             ),
         ),
         "ai_chat": ServiceStatus(
             status="planned",
             phase=4,
             provider=settings.llm_provider if settings.llm_provider != "none" else "Not configured",
-            note="Scheduled for Phase 4.",
+            note=(
+                f"Provider '{settings.llm_provider}' key configured; endpoint planned for Phase 4."
+                if settings.llm_configured
+                else "Scheduled for Phase 4."
+            ),
         ),
         "speech": ServiceStatus(
             status="planned",

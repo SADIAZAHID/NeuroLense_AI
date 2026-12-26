@@ -14,7 +14,7 @@ export default function Header({ title, subtitle, onMenuClick }) {
         : { status: 'degraded', label: 'API Online (DB Pending)' }
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-borderSoft bg-surface/90 px-4 backdrop-blur-md sm:px-6">
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-borderSoft bg-white/95 px-4 shadow-sm backdrop-blur-md sm:px-6">
       <div className="flex items-center gap-3">
         <button
           type="button"

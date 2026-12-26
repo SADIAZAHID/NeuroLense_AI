@@ -3,31 +3,26 @@
 @tailwind utilities;
 
 :root {
-  --color-canvas: #f8f7fc;
+  --color-canvas: #eae5f7;
   --color-surface: #ffffff;
-  --color-surface-soft: #f1eefa;
-  --color-border-soft: #e5e0f3;
+  --color-surface-soft: #e1d7f6;
+  --color-border-soft: #c9bbe6;
 
-  --color-lilac: #7c3aed;
-  --color-lilac-light: #a78bfa;
-  --color-periwinkle: #818cf8;
-  --color-blush: #f472b6;
-  --color-mint: #34d399;
+  --color-lilac: #6d28d9;
+  --color-lilac-light: #8b5cf6;
+  --color-periwinkle: #4f46e5;
+  --color-blush: #db2777;
+  --color-mint: #059669;
 
-  --color-ink: #1e1b4b;
-  --color-ink-muted: #64748b;
+  --color-ink: #17123b;
+  --color-ink-muted: #47406b;
 
-  --color-success: #10b981;
-  --color-success-bg: #ecfdf5;
+  --color-success: #059669;
+  --color-success-bg: #d1fae5;
   --color-warning: #d97706;
-  --color-warning-bg: #fffbeb;
+  --color-warning-bg: #fef3c7;
   --color-danger: #e11d48;
-  --color-danger-bg: #fff1f2;
-
-  --bbox-lilac: #8b5cf6;
-  --bbox-sky: #0ea5e9;
-  --bbox-coral: #fb7185;
-  --bbox-mint: #10b981;
+  --color-danger-bg: #ffe4e6;
 }
 
 @layer base {
@@ -35,30 +30,40 @@
   body,
   #root {
     min-height: 100%;
+    background-color: #eae5f7;
+    color: #17123b;
   }
 
   body {
     background:
-      radial-gradient(circle at 10% 6%, rgba(167, 139, 250, 0.12), transparent 36%),
-      radial-gradient(circle at 92% 4%, rgba(244, 114, 182, 0.08), transparent 32%),
-      var(--color-canvas);
-    color: var(--color-ink);
+      radial-gradient(circle at 12% 8%, rgba(124, 58, 237, 0.16), transparent 36%),
+      radial-gradient(circle at 90% 4%, rgba(219, 39, 119, 0.10), transparent 34%),
+      #eae5f7;
+    color: #17123b;
     font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #17123b;
   }
 }
 
 @layer components {
   .neurolens-gradient {
-    background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 50%, #f472b6 100%);
+    background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 52%, #db2777 100%);
   }
 
   .neurolens-card,
   .nl-card {
-    background: linear-gradient(180deg, #ffffff 0%, #faf8ff 100%);
-    border: 1px solid #e5e0f3;
-    box-shadow: 0 8px 30px rgba(124, 58, 237, 0.06);
+    background: linear-gradient(180deg, #ffffff 0%, #f6f2fd 100%);
+    border: 1px solid #c9bbe6;
+    box-shadow: 0 8px 26px rgba(76, 29, 149, 0.1);
     border-radius: 1rem;
+    color: #17123b;
   }
 
   .nl-card-hover {
@@ -66,9 +71,9 @@
   }
 
   .nl-card-hover:hover {
-    border-color: rgba(124, 58, 237, 0.32);
-    box-shadow: 0 12px 34px rgba(124, 58, 237, 0.12);
-    transform: translateY(-1px);
+    border-color: rgba(109, 40, 217, 0.55);
+    box-shadow: 0 12px 32px rgba(76, 29, 149, 0.18);
+    transform: translateY(-2px);
   }
 }
 
@@ -79,14 +84,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f8f7fc;
+  background: #eae5f7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d8d0ee;
+  background: #b9a7de;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a78bfa;
+  background: #7c3aed;
 }
