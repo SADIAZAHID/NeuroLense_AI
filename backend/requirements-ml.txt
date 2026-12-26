@@ -1,0 +1,27 @@
+# NeuroLens AI — Planned AI/ML Dependencies (Phases 2-6)
+# DO NOT install during Phase 1 unless explicitly requested.
+# CPU-first versions are recommended for 16 GB RAM machines without a dedicated GPU.
+
+# Phase 2: Real-Time Computer Vision
+# torch (CPU wheel recommended: pip install torch --index-url https://download.pytorch.org/whl/cpu)
+# ultralytics
+# opencv-python-headless
+# pillow
+
+# Phase 3 & 4: Vision-Language & AI Chat (install only the provider you configure)
+# google-genai
+# openai
+
+# Phase 5: Speech Recognition (Whisper)
+# openai-whisper
+# soundfile
+
+# Phase 6: Document Intelligence & OCR
+# pypdf
+# pdf2image
+# paddlepaddle
+# paddleocr
+
+# Phase 7: Authentication (JWT + password hashing)
+# pyjwt
+# pwdlib[argon2]

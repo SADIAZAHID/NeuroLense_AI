@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-canvas: #f8f7fc;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f1eefa;
+  --color-border-soft: #e5e0f3;
+
+  --color-lilac: #7c3aed;
+  --color-lilac-light: #a78bfa;
+  --color-periwinkle: #818cf8;
+  --color-blush: #f472b6;
+  --color-mint: #34d399;
+
+  --color-ink: #1e1b4b;
+  --color-ink-muted: #64748b;
+
+  --color-success: #10b981;
+  --color-success-bg: #ecfdf5;
+  --color-warning: #d97706;
+  --color-warning-bg: #fffbeb;
+  --color-danger: #e11d48;
+  --color-danger-bg: #fff1f2;
+
+  --bbox-lilac: #8b5cf6;
+  --bbox-sky: #0ea5e9;
+  --bbox-coral: #fb7185;
+  --bbox-mint: #10b981;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 10% 6%, rgba(167, 139, 250, 0.12), transparent 36%),
+      radial-gradient(circle at 92% 4%, rgba(244, 114, 182, 0.08), transparent 32%),
+      var(--color-canvas);
+    color: var(--color-ink);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .neurolens-gradient {
+    background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 50%, #f472b6 100%);
+  }
+
+  .neurolens-card,
+  .nl-card {
+    background: linear-gradient(180deg, #ffffff 0%, #faf8ff 100%);
+    border: 1px solid #e5e0f3;
+    box-shadow: 0 8px 30px rgba(124, 58, 237, 0.06);
+    border-radius: 1rem;
+  }
+
+  .nl-card-hover {
+    @apply transition-all duration-200;
+  }
+
+  .nl-card-hover:hover {
+    border-color: rgba(124, 58, 237, 0.32);
+    box-shadow: 0 12px 34px rgba(124, 58, 237, 0.12);
+    transform: translateY(-1px);
+  }
+}
+
+/* Soft lilac custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8f7fc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8d0ee;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a78bfa;
+}

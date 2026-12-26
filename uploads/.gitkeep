@@ -1,0 +1,2 @@
+# Private server-side upload directory (outside public web directories).
+# Uploaded files are ignored by git.
