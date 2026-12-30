@@ -3,16 +3,18 @@
 > **See More. Understand More. Do More.**  
 > Full-stack Multimodal AI Vision & Intelligence Assistant built incrementally in phases.
 
-## Current Status: Phase 1 — Foundation
+## Current Status: Phase 2 — Real-Time Computer Vision
 
-Phase 1 sets up the project architecture, React + Vite + Tailwind CSS dashboard, FastAPI backend, SQLAlchemy database models (PostgreSQL), `GET /api/health` endpoint, and verified frontend-to-backend connectivity.
+Phases 1 and 2 are implemented with the high-contrast **Lavender & Lilac** theme:
+- **Phase 1:** Project architecture, React + Vite + Tailwind CSS dashboard, FastAPI backend, SQLAlchemy ORM models (PostgreSQL), `GET /api/health` endpoint, and verified frontend-to-backend connectivity.
+- **Phase 2:** Vision Studio with image upload & on-demand live webcam capture, CPU-only Ultralytics YOLO (`yolov8n.pt`) inference, real bounding boxes, labels, confidence scores, object counts, annotated JPEG output, and strict upload validation (`POST /api/vision/detect`, `GET /api/vision/status`).
 
-**No fake AI outputs or hardcoded detections are included.** Modules scheduled for Phases 2–7 clearly indicate their planned status.
+**No fake AI outputs or hardcoded detections are included.** Modules scheduled for Phases 3–7 clearly indicate their planned status.
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 1 — Foundation | React/Vite dashboard, FastAPI backend, health check, DB config | Implemented (awaiting review) |
-| 2 — Computer Vision | Image upload, webcam, YOLO object detection | Planned |
+| 1 — Foundation | React/Vite dashboard, FastAPI backend, health check, DB config | Implemented |
+| 2 — Computer Vision | Image upload, webcam, YOLO object detection | Implemented (CPU-first) |
 | 3 — Visual Intelligence | Scene descriptions & visual Q&A | Planned |
 | 4 — AI Chat | Multi-turn chat with context & persistence | Planned |
 | 5 — Voice | Microphone capture, Whisper STT, SpeechSynthesis TTS | Planned |
