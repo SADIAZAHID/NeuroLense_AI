@@ -23,6 +23,7 @@ const QUICK_ACTIONS = [
     desc: 'Webcam & uploaded image object detection via YOLO.',
     icon: Camera,
     phase: 2,
+    implemented: true,
     iconBg: 'border-indigo-200 bg-indigo-50 text-periwinkle',
   },
   {
@@ -93,7 +94,7 @@ export default function Dashboard() {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-lilac-light/40 bg-surfaceSoft px-3 py-1 text-xs font-semibold text-lilac">
               <Activity className="h-3.5 w-3.5" />
-              Phase 1 Foundation — Live Connectivity Verified
+              Phase 2 Active — YOLO Vision Studio Ready
             </div>
             <h2 className="mt-4 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               Welcome to NeuroLens AI
@@ -237,7 +238,7 @@ export default function Dashboard() {
           </div>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {QUICK_ACTIONS.map(({ to, title, desc, icon: Icon, phase, iconBg }) => (
+          {QUICK_ACTIONS.map(({ to, title, desc, icon: Icon, phase, implemented, iconBg }) => (
             <Link key={to} to={to} className="nl-card nl-card-hover group flex flex-col p-5">
               <div className="flex items-start justify-between">
                 <div
@@ -245,14 +246,17 @@ export default function Dashboard() {
                 >
                   <Icon className="h-5 w-5" />
                 </div>
-                <StatusBadge status="planned" label={`Phase ${phase}`} />
+                <StatusBadge
+                  status={implemented ? 'ready' : 'planned'}
+                  label={implemented ? 'Active' : `Phase ${phase}`}
+                />
               </div>
               <h4 className="mt-4 text-sm font-semibold text-ink transition-colors group-hover:text-lilac">
                 {title}
               </h4>
               <p className="mt-1.5 flex-1 text-xs leading-relaxed text-inkMuted">{desc}</p>
               <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-lilac">
-                View plan
+                {implemented ? 'Open studio' : 'View plan'}
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </div>
             </Link>

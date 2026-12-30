@@ -23,7 +23,7 @@ export const NAV_ITEMS = [
     label: 'Vision Studio',
     icon: Camera,
     phase: 2,
-    implemented: false,
+    implemented: true,
     description: 'Live webcam feed, image upload, and YOLO object detection.',
   },
   {

@@ -27,4 +27,5 @@ def test_health_endpoint_structure() -> None:
     assert data["database"]["status"] in {"connected", "unavailable"}
     assert "services" in data
     assert data["services"]["api"]["status"] == "ready"
-    assert data["services"]["vision_detection"]["status"] == "planned"
+    assert data["services"]["vision_detection"]["status"] in {"ready", "unavailable"}
+    assert data["services"]["visual_intelligence"]["status"] == "planned"

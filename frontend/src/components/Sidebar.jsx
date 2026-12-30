@@ -89,7 +89,7 @@ export default function Sidebar({ open, onClose }) {
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-ink">Build Stage</span>
               <span className="rounded-full bg-surfaceSoft px-2 py-0.5 text-[10px] font-semibold text-lilac">
-                Phase 1
+                Phase 2
               </span>
             </div>
             <p className="mt-1.5 text-[11px] leading-relaxed text-inkMuted">

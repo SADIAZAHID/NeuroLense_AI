@@ -7,6 +7,7 @@ from fastapi import APIRouter
 from app.core.config import get_settings
 from app.database.session import check_database_connection
 from app.schemas.health import DatabaseHealth, HealthResponse, ServiceStatus
+from app.services.vision.detection_service import detection_service
 
 router = APIRouter(tags=["Health"])
 
@@ -18,6 +19,9 @@ def get_health() -> HealthResponse:
     db_info = check_database_connection()
     db_connected = db_info["status"] == "connected"
 
+    vision_info = detection_service.get_status()
+    vision_health_status = "ready" if vision_info["dependencies_installed"] else "unavailable"
+
     services = {
         "api": ServiceStatus(
             status="ready",
@@ -26,10 +30,10 @@ def get_health() -> HealthResponse:
             note="Core API server is running.",
         ),
         "vision_detection": ServiceStatus(
-            status="planned",
+            status=vision_health_status,
             phase=2,
-            provider="Ultralytics YOLO (CPU)",
-            note="Scheduled for Phase 2.",
+            provider=f"Ultralytics YOLO ({vision_info['model_name']}, CPU)",
+            note=vision_info["detail"],
         ),
         "visual_intelligence": ServiceStatus(
             status="planned",

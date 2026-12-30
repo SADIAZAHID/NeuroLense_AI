@@ -7,7 +7,7 @@ const baseURL = rawBaseUrl ? rawBaseUrl.replace(/\/+$/, '') : ''
 
 export const apiClient = axios.create({
   baseURL,
-  timeout: 10000,
+  timeout: 15000,
   headers: {
     Accept: 'application/json',
   },
@@ -18,6 +18,37 @@ export const apiClient = axios.create({
  */
 export async function fetchHealthStatus() {
   const response = await apiClient.get('/api/health')
+  return response.data
+}
+
+/**
+ * Call GET /api/vision/status to inspect YOLO dependency/model readiness.
+ */
+export async function fetchVisionStatus() {
+  const response = await apiClient.get('/api/vision/status')
+  return response.data
+}
+
+/**
+ * Upload an image or webcam frame to POST /api/vision/detect.
+ * Uses a generous timeout because the first CPU run may download/load yolov8n.pt.
+ */
+export async function detectObjects(
+  file,
+  { confidence = 0.25, includeAnnotated = true, signal } = {}
+) {
+  const formData = new FormData()
+  formData.append('file', file)
+  formData.append('confidence', String(confidence))
+  formData.append('include_annotated', String(includeAnnotated))
+
+  const response = await apiClient.post('/api/vision/detect', formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+    timeout: 120000,
+    signal,
+  })
   return response.data
 }
 

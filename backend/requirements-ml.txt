@@ -2,11 +2,14 @@
 # DO NOT install during Phase 1 unless explicitly requested.
 # CPU-first versions are recommended for 16 GB RAM machines without a dedicated GPU.
 
-# Phase 2: Real-Time Computer Vision
-# torch (CPU wheel recommended: pip install torch --index-url https://download.pytorch.org/whl/cpu)
-# ultralytics
-# opencv-python-headless
-# pillow
+# Phase 2: Real-Time Computer Vision (CPU-first)
+# Step 1: uv pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+# Step 2: uv pip install ultralytics opencv-python-headless pillow
+torch>=2.2.0
+torchvision>=0.17.0
+ultralytics>=8.2.0
+opencv-python-headless>=4.9.0
+pillow>=10.3.0
 
 # Phase 3 & 4: Vision-Language & AI Chat (install only the provider you configure)
 # google-genai

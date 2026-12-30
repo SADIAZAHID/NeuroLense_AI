@@ -7,7 +7,7 @@ from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.routes import health
+from app.api.routes import health, vision
 from app.core.config import get_settings
 
 
@@ -42,8 +42,9 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
-    # Register Phase 1 routers (additional routers added in Phases 2-7).
+    # Register routers (additional routers added in Phases 3-7).
     application.include_router(health.router, prefix=settings.api_prefix)
+    application.include_router(vision.router, prefix=settings.api_prefix)
 
     @application.get("/", tags=["Root"])
     def root() -> dict[str, str]:
