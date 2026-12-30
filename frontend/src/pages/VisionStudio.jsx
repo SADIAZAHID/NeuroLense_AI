@@ -453,7 +453,7 @@ export default function VisionStudio() {
                             ? 'YOLO annotated detection output'
                             : 'Uploaded image preview'
                         }
-                        className="max-h-[460px] w-auto rounded-xl object-contain"
+                        className="max-h-[380px] w-auto rounded-xl object-contain"
                       />
                       {detecting ? (
                         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/80 backdrop-blur-sm">
@@ -528,7 +528,7 @@ export default function VisionStudio() {
                     ref={videoRef}
                     playsInline
                     muted
-                    className={`max-h-[460px] w-full object-contain ${
+                    className={`max-h-[380px] w-full object-contain ${
                       cameraActive ? 'block' : 'hidden'
                     }`}
                   />
@@ -699,7 +699,7 @@ export default function VisionStudio() {
                   <Layers className="h-3.5 w-3.5 text-lilac" />
                   Total Objects
                 </div>
-                <div className="mt-1 text-2xl font-bold text-ink">
+                <div className="mt-1 whitespace-nowrap text-xl font-bold tabular-nums text-ink">
                   {result ? result.total_objects : '—'}
                 </div>
               </div>
@@ -708,8 +708,12 @@ export default function VisionStudio() {
                   <Timer className="h-3.5 w-3.5 text-periwinkle" />
                   Inference Time
                 </div>
-                <div className="mt-1 text-2xl font-bold text-ink">
-                  {result ? `${result.inference_time_ms}ms` : '—'}
+                <div className="mt-1 whitespace-nowrap text-xl font-bold tabular-nums text-ink">
+                  {result
+                    ? result.inference_time_ms >= 1000
+                      ? `${(result.inference_time_ms / 1000).toFixed(2)}s`
+                      : `${Math.round(result.inference_time_ms)}ms`
+                    : '—'}
                 </div>
               </div>
             </div>
